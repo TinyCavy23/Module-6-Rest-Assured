@@ -1,6 +1,6 @@
-package org.example.news.api.models;
+package org.example.news.backend.models;
 
-public class SignupResponse {
+public class LoginResponse {
     public User user;
     public String accessToken;
 
