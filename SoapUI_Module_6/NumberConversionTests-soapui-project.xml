@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="db67d0e8-c175-4222-824d-3b8425a9fc1c" activeEnvironment="Default" name="NumberConversionTests" resourceRoot="" soapui-version="5.10.0" xmlns:con="http://eviware.com/soapui/config"><con:settings/><con:interface xsi:type="con:WsdlInterface" id="c9d95386-369a-4cff-8844-00c508cd863f" wsaVersion="NONE" name="NumberConversionSoapBinding" type="wsdl" bindingName="{http://www.dataaccess.com/webservicesserver/}NumberConversionSoapBinding" soapVersion="1_1" anonymous="optional" definition="https://www.dataaccess.com/webservicesserver/NumberConversion.wso?WSDL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/><con:definitionCache/><con:endpoints><con:endpoint>https://www.dataaccess.com/webservicesserver/NumberConversion.wso</con:endpoint></con:endpoints><con:operation id="38123ef7-a6ef-4101-9996-798fa5a3da80" isOneWay="false" action="" name="NumberToDollars" bindingOperationName="NumberToDollars" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="10d00a0a-c08a-4225-a9d9-f5608bb3100b" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>https://www.dataaccess.com/webservicesserver/NumberConversion.wso</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:web="http://www.dataaccess.com/webservicesserver/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <web:NumberToDollars>
+         <web:dNum>?</web:dNum>
+      </web:NumberToDollars>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://www.dataaccess.com/webservicesserver/NumberConversionSoapType/NumberToDollarsRequest"/></con:call></con:operation><con:operation id="0ffae614-3889-404f-86a2-668e814282e7" isOneWay="false" action="" name="NumberToWords" bindingOperationName="NumberToWords" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="e65d9dce-4d99-42b5-9200-2a5fe8dcf402" name="Request 1"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>https://www.dataaccess.com/webservicesserver/NumberConversion.wso</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:web="http://www.dataaccess.com/webservicesserver/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <web:NumberToWords>
+         <web:ubiNum>15</web:ubiNum>
+      </web:NumberToWords>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://www.dataaccess.com/webservicesserver/NumberConversionSoapType/NumberToWordsRequest"/><con:wsrmConfig version="1.2"/></con:call></con:operation></con:interface><con:interface xsi:type="con:WsdlInterface" id="5b599c14-621f-4271-bbd8-7b5c9d4fe119" wsaVersion="NONE" name="NumberConversionSoapBinding12" type="wsdl" bindingName="{http://www.dataaccess.com/webservicesserver/}NumberConversionSoapBinding12" soapVersion="1_2" anonymous="optional" definition="https://www.dataaccess.com/webservicesserver/NumberConversion.wso?WSDL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/><con:definitionCache type="TEXT" rootPart="https://www.dataaccess.com/webservicesserver/NumberConversion.wso?WSDL"><con:part><con:url>https://www.dataaccess.com/webservicesserver/NumberConversion.wso?WSDL</con:url><con:content><![CDATA[<definitions name="NumberConversion" targetNamespace="http://www.dataaccess.com/webservicesserver/" xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:tns="http://www.dataaccess.com/webservicesserver/">
+  <types>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://www.dataaccess.com/webservicesserver/">
+      <xs:element name="NumberToWords">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ubiNum" type="xs:unsignedLong"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="NumberToWordsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="NumberToWordsResult" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="NumberToDollars">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="dNum" type="xs:decimal"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="NumberToDollarsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="NumberToDollarsResult" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:schema>
+  </types>
+  <message name="NumberToWordsSoapRequest">
+    <part name="parameters" element="tns:NumberToWords"/>
+  </message>
+  <message name="NumberToWordsSoapResponse">
+    <part name="parameters" element="tns:NumberToWordsResponse"/>
+  </message>
+  <message name="NumberToDollarsSoapRequest">
+    <part name="parameters" element="tns:NumberToDollars"/>
+  </message>
+  <message name="NumberToDollarsSoapResponse">
+    <part name="parameters" element="tns:NumberToDollarsResponse"/>
+  </message>
+  <portType name="NumberConversionSoapType">
+    <operation name="NumberToWords">
+      <documentation>Returns the word corresponding to the positive number passed as parameter. Limited to quadrillions.</documentation>
+      <input message="tns:NumberToWordsSoapRequest"/>
+      <output message="tns:NumberToWordsSoapResponse"/>
+    </operation>
+    <operation name="NumberToDollars">
+      <documentation>Returns the non-zero dollar amount of the passed number.</documentation>
+      <input message="tns:NumberToDollarsSoapRequest"/>
+      <output message="tns:NumberToDollarsSoapResponse"/>
+    </operation>
+  </portType>
+  <binding name="NumberConversionSoapBinding" type="tns:NumberConversionSoapType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="NumberToWords">
+      <soap:operation soapAction="" style="document"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+    <operation name="NumberToDollars">
+      <soap:operation soapAction="" style="document"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+  </binding>
+  <binding name="NumberConversionSoapBinding12" type="tns:NumberConversionSoapType">
+    <soap12:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="NumberToWords">
+      <soap12:operation soapAction="" style="document"/>
+      <input>
+        <soap12:body use="literal"/>
+      </input>
+      <output>
+        <soap12:body use="literal"/>
+      </output>
+    </operation>
+    <operation name="NumberToDollars">
+      <soap12:operation soapAction="" style="document"/>
+      <input>
+        <soap12:body use="literal"/>
+      </input>
+      <output>
+        <soap12:body use="literal"/>
+      </output>
+    </operation>
+  </binding>
+  <service name="NumberConversion">
+    <documentation>The Number Conversion Web Service, implemented with Visual DataFlex, provides functions that convert numbers into words or dollar amounts.</documentation>
+    <port name="NumberConversionSoap" binding="tns:NumberConversionSoapBinding">
+      <soap:address location="https://www.dataaccess.com/webservicesserver/NumberConversion.wso"/>
+    </port>
+    <port name="NumberConversionSoap12" binding="tns:NumberConversionSoapBinding12">
+      <soap12:address location="https://www.dataaccess.com/webservicesserver/NumberConversion.wso"/>
+    </port>
+  </service>
+</definitions>]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part></con:definitionCache><con:endpoints><con:endpoint>https://www.dataaccess.com/webservicesserver/NumberConversion.wso</con:endpoint></con:endpoints><con:operation id="85065b9e-1c68-47aa-9ac9-cd535e9c4958" isOneWay="false" action="" name="NumberToDollars" bindingOperationName="NumberToDollars" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="a67964fe-72e7-4c6c-a951-5b91c0af8c8c" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>https://www.dataaccess.com/webservicesserver/NumberConversion.wso</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:web="http://www.dataaccess.com/webservicesserver/">
+   <soap:Header/>
+   <soap:Body>
+      <web:NumberToDollars>
+         <web:dNum>?</web:dNum>
+      </web:NumberToDollars>
+   </soap:Body>
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://www.dataaccess.com/webservicesserver/NumberConversionSoapType/NumberToDollarsRequest"/></con:call></con:operation><con:operation id="16d00f6a-8e28-4dc6-b3c8-6e01c72dfe91" isOneWay="false" action="" name="NumberToWords" bindingOperationName="NumberToWords" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="4d0fbd31-4542-4201-8128-bb1160156814" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>https://www.dataaccess.com/webservicesserver/NumberConversion.wso</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:web="http://www.dataaccess.com/webservicesserver/">
+   <soap:Header/>
+   <soap:Body>
+      <web:NumberToWords>
+         <web:ubiNum>?</web:ubiNum>
+      </web:NumberToWords>
+   </soap:Body>
+</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://www.dataaccess.com/webservicesserver/NumberConversionSoapType/NumberToWordsRequest"/></con:call></con:operation></con:interface><con:testSuite id="ffa77bd1-142e-4925-a7dc-a4617f3cbcf3" name="PositiveWordsTests"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="56c2263b-cd0d-426f-a23a-4cd4467407da" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="NumberToWords_Fifteen" searchProperties="true"><con:settings/><con:testStep type="request" name="Request 15" id="6b9da6cb-4459-4d56-bf03-4ecd5c03ee36"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>NumberConversionSoapBinding</con:interface><con:operation>NumberToWords</con:operation><con:request name="Request 15" id="7696edba-c7b9-429f-9861-6ce13c23a06b"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>https://www.dataaccess.com/webservicesserver/NumberConversion.wso</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:web="http://www.dataaccess.com/webservicesserver/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <web:NumberToWords>
+         <web:ubiNum>15</web:ubiNum>
+      </web:NumberToWords>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:assertion type="SOAP Response" id="54f18ecd-d6dd-4c1f-9c6a-c73d3b8b0fb2"/><con:assertion type="Valid HTTP Status Codes" id="e068ecdf-2ac9-46ab-b8c6-588f47dd17b4" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="Response SLA Assertion" id="179504e6-366a-45a9-a3d4-fbd64ef25bd9" name="Response SLA"><con:configuration><SLA>2000</SLA></con:configuration></con:assertion><con:assertion type="Simple Contains" id="228f5c95-703d-4961-80db-e6828cb011b1" name="Contains"><con:configuration><token>NumberToWordsResult</token><ignoreCase>false</ignoreCase><useRegEx>false</useRegEx></con:configuration></con:assertion><con:assertion type="XPath Match" id="8033fd6a-4cda-4617-9573-cec77b575a0c" name="XPath Match"><con:configuration><path>declare namespace ns='http://www.dataaccess.com/webservicesserver/'; //ns:NumberToWordsResult</path><content>fifteen</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:request></con:config></con:testStep><con:properties/></con:testCase><con:testCase id="57689691-0500-450c-8137-af07a9f5bbc6" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="ValidRequests" searchProperties="true"><con:settings/><con:testStep type="groovy" name="SetPositiveData" id="6abc5ac5-784b-46b8-854e-c7baf5b66ba5"><con:settings/><con:config><script>import com.eviware.soapui.model.testsuite.TestRunner
+
+def testCase = testRunner.testCase
+def props = testCase.getProperties()
+def inputs = props.keySet().findAll { it.startsWith("input_") }.sort()
+def requestStep = testCase.getTestStepByName("PosRequest")
+
+inputs.each { inputKey ->
+    def num = inputKey.replace("input_", "")
+    def expectedKey = "expected_" + num
+    def inputValue = props.get(inputKey)?.getValue()
+    def expectedValue = props.get(expectedKey)?.getValue()
+    
+    // Устанавливаем свойства, которые используются в запросе и ассерте
+    testCase.setPropertyValue("currentInput", inputValue)
+    testCase.setPropertyValue("currentExpected", expectedValue)
+    
+    // Выполняем шаг запроса
+    def runner = requestStep.run(testRunner, context)
+    log.info("Request for ${inputValue} -> ${runner.status}")
+}</script></con:config></con:testStep><con:testStep type="request" name="PosRequest" id="f5382849-41b0-4a43-8cd2-b84557999af7"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>NumberConversionSoapBinding</con:interface><con:operation>NumberToWords</con:operation><con:request name="PosRequest" id="119995be-0848-4cc6-9795-4157afb913ee"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>https://www.dataaccess.com/webservicesserver/NumberConversion.wso</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:web="http://www.dataaccess.com/webservicesserver/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <web:NumberToWords>
+         <web:ubiNum>${#TestCase#currentInput}</web:ubiNum>
+      </web:NumberToWords>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:assertion type="SOAP Response" id="8ca62f06-a0d2-41af-991b-edf97ea2f30c"/><con:assertion type="XPath Match" id="425462df-0f5b-4bce-a241-16bf42002b2b" name="XPath Match"><con:configuration><path>declare namespace m='http://www.dataaccess.com/webservicesserver/'; //m:NumberToWordsResult</path><content>${#TestCase#currentExpected}</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:request></con:config></con:testStep><con:properties><con:property><con:name>input_1</con:name><con:value>0</con:value></con:property><con:property><con:name>expected_1</con:name><con:value>zero</con:value></con:property><con:property><con:name>input_2</con:name><con:value>7</con:value></con:property><con:property><con:name>expected_2</con:name><con:value>seven</con:value></con:property><con:property><con:name>input_3</con:name><con:value>15</con:value></con:property><con:property><con:name>expected_3</con:name><con:value>fifteen</con:value></con:property><con:property><con:name>input_4</con:name><con:value>100</con:value></con:property><con:property><con:name>expected_4</con:name><con:value>one hundred</con:value></con:property><con:property><con:name>input_5</con:name><con:value>101</con:value></con:property><con:property><con:name>expected_5</con:name><con:value>one hundred and one</con:value></con:property><con:property><con:name>input_6</con:name><con:value>999</con:value></con:property><con:property><con:name>expected_6</con:name><con:value>nine hundred and ninety nine</con:value></con:property><con:property><con:name>input_7</con:name><con:value>1000</con:value></con:property><con:property><con:name>expected_7</con:name><con:value>one thousand</con:value></con:property><con:property><con:name>input_8</con:name><con:value>123456</con:value></con:property><con:property><con:name>expected_8</con:name><con:value>one hundred and twenty three thousand four hundred and fifty six</con:value></con:property><con:property><con:name>currentInput</con:name><con:value>123456</con:value></con:property><con:property><con:name>currentExpected</con:name><con:value>one hundred and twenty three thousand four hundred and fifty six</con:value></con:property></con:properties></con:testCase><con:properties/></con:testSuite><con:testSuite id="25944a91-0e3c-4b32-ba50-3cf042ca0a5c" name="NegativeWordsTests"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="fee9d23f-d344-441b-addc-e3778cecf342" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="InvalidRequests" searchProperties="true"><con:settings/><con:testStep type="groovy" name="SetInputProperty" id="cb33d94d-9078-45a2-b41f-7885b3d00755"><con:settings/><con:config><script>// Получаем все свойства TestCase
+def props = testRunner.testCase.getProperties()
+// Ищем свойства, начинающиеся с "input_"
+def inputs = props.keySet().findAll { it.startsWith("input_") }.sort()
+// Берём индекс текущего повтора (счётчик начинается с 0)
+def index = context.getProperty("loopIndex")?.toInteger() ?: 0
+
+// Если индекс в пределах количества входных данных
+if (index &lt; inputs.size()) {
+    def inputValue = props.get(inputs[index])?.getValue()
+    // Устанавливаем свойство currentInput, которое используется в запросе
+    testRunner.testCase.setPropertyValue("currentInput", inputValue)
+    log.info "Testing with input: '${inputValue}'"
+} else {
+    log.info "All negative cases processed."
+}</script></con:config></con:testStep><con:testStep type="request" name="NegRequest" id="960c64f4-4b0f-4628-96d0-627ef8ee0fe0"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>NumberConversionSoapBinding</con:interface><con:operation>NumberToWords</con:operation><con:request name="NegRequest" id="846126c1-e6c6-492b-b0f3-b30de8fcbda2"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>https://www.dataaccess.com/webservicesserver/NumberConversion.wso</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:web="http://www.dataaccess.com/webservicesserver/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <web:NumberToWords>
+         <web:ubiNum>${#TestCase#currentInput}</web:ubiNum>
+      </web:NumberToWords>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:assertion type="SOAP Response" id="b81d1e91-60c6-4d25-b67e-dcb914b3bbbe"/><con:assertion type="XPath Match" id="b974454f-5d11-4b85-8341-dfd56666b8d7" name="XPath Match"><con:configuration><path>declare namespace m='...'; not(contains(//m:NumberToWordsResult, 'million'))</path><content>true</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:request></con:config></con:testStep><con:properties><con:property><con:name>input_1</con:name><con:value/></con:property><con:property><con:name>expected_1</con:name><con:value>fault</con:value></con:property><con:property><con:name>input_2</con:name><con:value>abc</con:value></con:property><con:property><con:name>expected_2</con:name><con:value>fault</con:value></con:property><con:property><con:name>input_3</con:name><con:value>	-1</con:value></con:property><con:property><con:name>expected_3</con:name><con:value>fault</con:value></con:property><con:property><con:name>input_4</con:name><con:value>99999999999999999999</con:value></con:property><con:property><con:name>expected_4</con:name><con:value>fault</con:value></con:property><con:property><con:name>currentInput</con:name><con:value/></con:property></con:properties></con:testCase><con:properties/></con:testSuite><con:testSuite id="5ecbfcb4-ae94-4ac5-8e12-19ab5ef2b7fa" name="PositiveDollarsTests"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="990793c9-3698-420f-adf2-40b383fdfa21" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="NumberToDollars_Positive" searchProperties="true"><con:settings/><con:testStep type="groovy" name="RunAllPositiveDollars" id="0fb31a6b-996a-45bb-a9d0-3f04a4d624e7"><con:settings/><con:config><script>import com.eviware.soapui.model.testsuite.TestRunner
+
+def testCase = testRunner.testCase
+def props = testCase.getProperties()
+def inputs = props.keySet().findAll { it.startsWith("input_") }.sort()
+def requestStep = testCase.getTestStepByName("PosDollarsRequest")
+
+inputs.each { inputKey ->
+    def num = inputKey.replace("input_", "")
+    def expectedKey = "expected_" + num
+    def inputValue = props.get(inputKey)?.getValue()
+    def expectedValue = props.get(expectedKey)?.getValue()
+    
+    // Устанавливаем свойства, которые используются в запросе и ассерте
+    testCase.setPropertyValue("currentInput", inputValue)
+    testCase.setPropertyValue("currentExpected", expectedValue)
+    
+    // Выполняем шаг запроса
+    def runner = requestStep.run(testRunner, context)
+    log.info("Request for ${inputValue} -> status: ${runner.status}")
+}</script></con:config></con:testStep><con:testStep type="request" name="PosDollarsRequest" id="1481833e-461c-4f54-9364-edc189d73db2"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>NumberConversionSoapBinding</con:interface><con:operation>NumberToDollars</con:operation><con:request name="PosDollarsRequest" id="c9643a58-9639-428c-a618-6773812a7b86"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>https://www.dataaccess.com/webservicesserver/NumberConversion.wso</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:web="http://www.dataaccess.com/webservicesserver/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <web:NumberToDollars>
+         <web:dNum>${#TestCase#currentInput}</web:dNum>
+      </web:NumberToDollars>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:assertion type="SOAP Response" id="d702c82e-54d3-4d73-a59f-d9358d34b2f7"/><con:assertion type="XPath Match" id="70fbfec0-9f7c-4a46-a90c-61a8b530c02e" name="XPath Match"><con:configuration><path>declare namespace m='http://www.dataaccess.com/webservicesserver/';
+//m:NumberToDollarsResult</path><content>${#TestCase#currentExpected}</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:request></con:config></con:testStep><con:properties><con:property><con:name>input_1</con:name><con:value>0</con:value></con:property><con:property><con:name>expected_1</con:name><con:value>zero dollars</con:value></con:property><con:property><con:name>input_2</con:name><con:value>1</con:value></con:property><con:property><con:name>expected_2</con:name><con:value>one dollar</con:value></con:property><con:property><con:name>input_3</con:name><con:value>10</con:value></con:property><con:property><con:name>expected_3</con:name><con:value>ten dollars</con:value></con:property><con:property><con:name>input_4</con:name><con:value>12.5</con:value></con:property><con:property><con:name>expected_4</con:name><con:value>twelve dollars and fifty cents</con:value></con:property><con:property><con:name>input_5</con:name><con:value>999999</con:value></con:property><con:property><con:name>expected_5</con:name><con:value>nine hundred and ninety nine thousand nine hundred and ninety nine dollars</con:value></con:property><con:property><con:name>currentInput</con:name><con:value>999999</con:value></con:property><con:property><con:name>currentExpected</con:name><con:value>nine hundred and ninety nine thousand nine hundred and ninety nine dollars</con:value></con:property></con:properties></con:testCase><con:properties/></con:testSuite><con:testSuite id="4cb35c4a-c960-4386-a8ae-9d6ddadb3e0f" name="NegativeDollarsTests"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="6ca4bc5a-1c52-4156-8780-1bba444a5bc5" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="NumberToDollars_Negative" searchProperties="true"><con:settings/><con:testStep type="groovy" name="RunAllNegativeDollars" id="f63ec017-166a-413e-9aa8-3321981c3cf0"><con:settings/><con:config><script>def testCase = testRunner.testCase
+def props = testCase.getProperties()
+def inputs = props.keySet().findAll { it.startsWith("input_") }.sort()
+def requestStep = testCase.getTestStepByName("NegDollarsRequest")
+
+inputs.each { inputKey ->
+    def inputValue = props.get(inputKey)?.getValue()
+    testCase.setPropertyValue("currentInput", inputValue)
+    def runner = requestStep.run(testRunner, context)
+    log.info("Negative test for '${inputValue}' -> status: ${runner.status}")
+}</script></con:config></con:testStep><con:testStep type="request" name="NegDollarsRequest" id="bada240a-c2e6-4b8c-aff4-6dbe6ad0369b"><con:settings/><con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>NumberConversionSoapBinding</con:interface><con:operation>NumberToDollars</con:operation><con:request name="NegDollarsRequest" id="982e1e66-b54d-44ef-a090-4a2305d3d9ae"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>https://www.dataaccess.com/webservicesserver/NumberConversion.wso</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:web="http://www.dataaccess.com/webservicesserver/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <web:NumberToDollars>
+         <web:dNum>${#TestCase#currentInput}</web:dNum>
+      </web:NumberToDollars>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:assertion type="SOAP Response" id="eab9db16-8b3a-421a-97ed-10962984ac40"/><con:assertion type="XPath Match" id="c5ac0f6b-70c3-4509-b1ca-8eeeca98a414" name="XPath Match"><con:configuration><path>declare namespace m='http://www.dataaccess.com/webservicesserver/';
+not(boolean(//m:NumberToDollarsResult))</path><content>true</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:request></con:config></con:testStep><con:properties><con:property><con:name>input_1</con:name><con:value/></con:property><con:property><con:name>expected_1</con:name><con:value>invalid</con:value></con:property><con:property><con:name>input_2</con:name><con:value>abc</con:value></con:property><con:property><con:name>expected_2</con:name><con:value>invalid</con:value></con:property><con:property><con:name>input_3</con:name><con:value>-1</con:value></con:property><con:property><con:name>expected_3</con:name><con:value>invalid</con:value></con:property><con:property><con:name>input_4</con:name><con:value>99999999999999999999</con:value></con:property><con:property><con:name>expected_4</con:name><con:value>invalid</con:value></con:property><con:property><con:name>currentInput</con:name><con:value>99999999999999999999</con:value></con:property></con:properties></con:testCase><con:properties/></con:testSuite><con:properties/><con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/><con:sensitiveInformation/></con:soapui-project>
