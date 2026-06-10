@@ -1,3 +1,5 @@
+// бланк, который точно повторяет структуру JSON - МОДЕЛЬ
+
 package org.example.news.backend.models;
 
 public class LoginResponse {
